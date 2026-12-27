@@ -96,6 +96,8 @@ pub struct ReceivedStream {
     pub ranges: BTreeMap<u64, u64>,
     /// highest packet number that carried data of this stream
     pub max_pn: Option<u64>,
+    /// highest packet number for this stream receiver over the uc path
+    pub max_uc_pn: Option<u64>,
     /// when the first frame of this stream was received
     #[serde_as(as = "Option<TimestampMilliSecondsWithFrac<f64>>")]
     pub first_frame_time: Option<SystemTime>,
