@@ -77,8 +77,8 @@ pub struct FallBackUpdate {
 pub struct RetransmissionEvent {
     #[serde_as(as = "TimestampMilliSecondsWithFrac<f64>")]
     pub time: SystemTime,
-    /// packet carrying the retransmission, unicast and fc flow have separate pn spaces (both can start near 0)
-    pub packet_number: Option<u64>,
+    /// packet (on the uc path) carrying the retransmission
+    pub uc_packet_number: Option<u64>,
     /// whether that packet came over multicast/AMT, None for qlogs from receivers before the from_mc field
     pub from_mc: Option<bool>,
     pub stream_id: u64,
@@ -132,6 +132,7 @@ pub struct ServerUcRetransmission {
     pub time: SystemTime,
     pub stream_id: u64,
     pub length: u64,
+    pub uc_packet_number: Option<u64>,
 }
 
 #[serde_as]

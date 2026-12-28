@@ -1,4 +1,3 @@
-
 use clap::Parser;
 use log::{debug, error, info, trace};
 use qlog::events::flexicast::AmtTunnelState;
@@ -231,6 +230,7 @@ fn parse_server_uc_events(
                         }
                     }
                     qlog::events::EventData::PacketSent(packet_sent) => {
+                        let pn = packet_sent.header.packet_number;
                         for frame in packet_sent.frames.iter().flatten() {
                             if let qlog::events::quic::QuicFrame::Stream {
                                 stream_id,
@@ -253,6 +253,7 @@ fn parse_server_uc_events(
                                         time: qlog_event_time,
                                         stream_id: *stream_id,
                                         length: *length,
+                                        uc_packet_number: pn,
                                     });
                                 }
                             }
@@ -524,7 +525,7 @@ fn parse_client_conn(
                                         ) {
                                             retransmission_events.push(RetransmissionEvent {
                                                 time: qlog_event_time,
-                                                packet_number: pn,
+                                                uc_packet_number: pn,
                                                 from_mc,
                                                 stream_id,
                                                 offset,
